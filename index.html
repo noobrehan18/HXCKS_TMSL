@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Talk - College Support Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1',
+                        secondary: '#8B5CF6',
+                        accent: '#10B981',
+                        muted: '#64748B'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-slate-50 text-slate-800">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-comments text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900">Let's Talk</h1>
+                        <p class="text-xs text-muted">College Support Community</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#problems" class="text-slate-600 hover:text-primary transition-colors nav-link">Problems</a>
+                    <a href="#mentors" class="text-slate-600 hover:text-primary transition-colors nav-link">Mentors</a>
+                    <a href="#journal" class="text-slate-600 hover:text-primary transition-colors nav-link">Journal</a>
+                    <a href="#resources" class="text-slate-600 hover:text-primary transition-colors nav-link">Resources</a>
+                </nav>
+                
+                <div class="flex items-center space-x-3">
+                    <button class="p-2 text-slate-600 hover:text-primary transition-colors" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="w-8 h-8 bg-accent rounded-full flex items-center justify-center" id="profileBtn">
+                        <span class="text-white text-sm font-medium" id="userInitials">JS</span>
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" id="openSignup">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    You're Not Alone in Your Journey
+                </h2>
+                <p class="text-xl text-slate-600 mb-8">
+                    Connect with fellow students, share your challenges, get advice from mentors, and find the support you need to thrive in college.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors" id="shareproblem">
+                        Share Your Problem
+                    </button>
+                    <button class="border border-slate-300 text-slate-700 px-8 py-3 rounded-lg font-semibold hover:border-primary hover:text-primary transition-colors" id="browsePosts">
+                        Browse Discussions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary" id="activeUsers">1,247</div>
+                    <div class="text-slate-600">Active Students</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-secondary" id="problemsSolved">892</div>
+                    <div class="text-slate-600">Problems Solved</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-accent" id="mentorsCount">156</div>
+                    <div class="text-slate-600">Mentors Available</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-orange-500" id="journalEntries">3,421</div>
+                    <div class="text-slate-600">Journal Entries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Problems Section -->
+        <section id="problems" class="mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-2">Recent Problems</h3>
+                    <p class="text-slate-600">Help fellow students by sharing your experience and advice</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search problems..." id="searchInput" class="pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                    </div>
+                    <button class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors" id="newProblem">
+                        <i class="fas fa-plus mr-2"></i>New Problem
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Problem Post Form -->
+            <div id="problemForm" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6 hidden">
+                <h4 class="text-lg font-semibold text-slate-900 mb-4">Share Your Problem</h4>
+                <form id="postForm">
+                    <div class="mb-4">
+                        <input type="text" id="problemTitle" placeholder="What's troubling you? (Title)" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="mb-4">
+                        <textarea id="postText" rows="4" placeholder="Describe your problem in detail..." class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <select id="problemCategory" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Select Category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Social">Social</option>
+                            <option value="Mental Health">Mental Health</option>
+                            <option value="Financial">Financial</option>
+                            <option value="Career">Career</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" id="anonymousPost" class="rounded border-slate-300 text-primary focus:ring-primary">
+                            <span class="text-slate-700">Post anonymously</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancelPost" class="px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
+                        <button type="submit" id="postBtn" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Post Problem</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Posts Container -->
+            <div id="posts" class="space-y-6">
+                <!-- Posts will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Mentors Section -->
+        <section id="mentors" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-slate-900 mb-2">Available Mentors</h3>
+                <p class="text-slate-600">Connect with experienced students and professionals</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="mentorsList">
+                <!-- Mentors will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Journal Section -->
+        <section id="journal" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-slate-900 mb-2">Personal Journal</h3>
+                <p class="text-slate-600">Keep track of your thoughts, goals, and progress</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="mb-4">
+                    <textarea id="journalText" rows="10" placeholder="Write your thoughts here..." class="w-full p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="text-sm text-slate-500" id="journalSaved">Not saved yet</div>
+                    <div class="flex space-x-3">
+                        <button id="clearJournal" class="px-4 py-2 text-red-600 hover:text-red-800 transition-colors">Clear</button>
+                        <button id="saveJournal" class="bg-accent text-white px-6 py-2 rounded-lg font-semibold hover:bg-accent/90 transition-colors">Save Journal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-slate-900 mb-2">Helpful Resources</h3>
+                <p class="text-slate-600">Discover tools and resources to support your academic journey</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="resourcesList">
+                <!-- Resources will be dynamically added here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="fixed bottom-4 right-4 z-40">
+        <div id="chatWidget" class="bg-white rounded-lg shadow-lg border border-slate-200 w-80 max-h-96 hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+                <h4 class="font-semibold text-slate-900">Support Chat</h4>
+                <button id="closeChat" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="messages" class="p-4 h-64 overflow-y-auto bg-slate-50">
+                <!-- Messages will be dynamically added here -->
+            </div>
+            <div class="p-4 border-t border-slate-200">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <button id="sendMsg" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button id="startChat" class="bg-primary text-white p-4 rounded-full shadow-lg hover:bg-primary/90 transition-colors">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Signup Modal Template -->
+    <template id="modalT">
+        <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Create Your Account</h3>
+                <form id="signupForm">
+                    <div class="mb-4">
+                        <label for="nameField" class="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                        <input type="text" id="nameField" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="mb-4">
+                        <label for="emailField" class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                        <input type="email" id="emailField" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="mb-4">
+                        <label for="universityField" class="block text-sm font-medium text-slate-700 mb-2">University</label>
+                        <input type="text" id="universityField" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="mb-6">
+                        <label for="majorField" class="block text-sm font-medium text-slate-700 mb-2">Major</label>
+                        <input type="text" id="majorField" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancelModal" class="px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
+                        <button type="submit" id="saveModal" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- Problem Detail Modal Template -->
+    <template id="problemDetailT">
+        <div id="problemModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-900" id="problemModalTitle">Problem Details</h3>
+                    <button id="closeProblemModal" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="problemModalContent">
+                    <!-- Problem content will be inserted here -->
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-slate-900 mb-4">Add Your Response</h4>
+                    <textarea id="responseText" rows="4" placeholder="Share your advice or support..." class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                    <div class="flex justify-end mt-3">
+                        <button id="submitResponse" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Submit Response</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Mentor Booking Modal Template -->
+    <template id="mentorBookingT">
+        <div id="mentorBookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Book a Session</h3>
+                <div id="mentorBookingContent">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Preferred Date</label>
+                        <input type="date" id="sessionDate" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Preferred Time</label>
+                        <select id="sessionTime" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">What would you like to discuss?</label>
+                        <textarea id="sessionTopic" rows="3" placeholder="Brief description of what you'd like help with..." class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button id="cancelBooking" class="px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
+                    <button id="confirmBooking" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Book Session</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
