@@ -18,7 +18,7 @@ if (mentors.length === 0) {
     mentors = [
         {
             id: 1,
-            name: "Sarah Johnson",
+            name: "Mahesh",
             major: "Computer Science",
             year: "Senior",
             expertise: ["Programming", "Data Structures", "Career Advice"],
@@ -28,7 +28,7 @@ if (mentors.length === 0) {
         },
         {
             id: 2,
-            name: "Mike Chen",
+            name: "Suresh",
             major: "Psychology",
             year: "Graduate",
             expertise: ["Mental Health", "Study Skills", "Research Methods"],
@@ -38,7 +38,7 @@ if (mentors.length === 0) {
         },
         {
             id: 3,
-            name: "Emma Rodriguez",
+            name: "Ramesh",
             major: "Business",
             year: "Senior",
             expertise: ["Finance", "Internships", "Networking"],

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Let's Talk - College Support Community</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#111827">
     <script>
         tailwind.config = {
             theme: {
@@ -24,10 +25,16 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
 </head>
-<body class="font-inter bg-slate-50 text-slate-800">
+<body class="font-inter bg-slate-50 text-slate-800 relative overflow-x-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute -top-48 -right-32 w-[40rem] h-[40rem] rounded-full blur-3xl opacity-10 gradient-primary"></div>
+        <div class="absolute -bottom-64 -left-32 w-[42rem] h-[42rem] rounded-full blur-3xl opacity-10 gradient-accent"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_0%,rgba(99,102,241,0.05)_0%,rgba(99,102,241,0)_100%)]"></div>
+    </div>
     <!-- Header -->
-    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+    <header class="sticky top-0 z-50 backdrop-blur bg-white/70 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-3">
@@ -51,7 +58,7 @@
                     <button class="p-2 text-slate-600 hover:text-primary transition-colors" id="notificationBtn">
                         <i class="fas fa-bell"></i>
                     </button>
-                    <button class="w-8 h-8 bg-accent rounded-full flex items-center justify-center" id="profileBtn">
+                    <button class="w-8 h-8 bg-accent rounded-full flex items-center justify-center shadow" id="profileBtn">
                         <span class="text-white text-sm font-medium" id="userInitials">JS</span>
                     </button>
                     <button class="bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" id="openSignup">
@@ -63,20 +70,25 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <section class="relative py-20">
+        <div class="absolute inset-0 -z-10">
+            <div class="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8">
+                <div class="h-full rounded-3xl bg-gradient-to-br from-indigo-500/10 via-fuchsia-500/10 to-emerald-500/10 ring-1 ring-white/10"></div>
+            </div>
+        </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto">
-                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
                     You're Not Alone in Your Journey
                 </h2>
-                <p class="text-xl text-slate-600 mb-8">
+                <p class="text-xl text-slate-600 mb-10">
                     Connect with fellow students, share your challenges, get advice from mentors, and find the support you need to thrive in college.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <button class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors" id="shareproblem">
+                    <button class="px-8 py-3 rounded-xl font-semibold bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-lg hover:shadow-indigo-500/25 btn-primary" id="shareproblem">
                         Share Your Problem
                     </button>
-                    <button class="border border-slate-300 text-slate-700 px-8 py-3 rounded-lg font-semibold hover:border-primary hover:text-primary transition-colors" id="browsePosts">
+                    <button class="border border-slate-300 text-slate-700 px-8 py-3 rounded-xl font-semibold hover:border-primary hover:text-primary transition-colors" id="browsePosts">
                         Browse Discussions
                     </button>
                 </div>
@@ -85,22 +97,22 @@
     </section>
 
     <!-- Quick Stats -->
-    <section class="py-12 bg-white">
+    <section class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center rounded-2xl bg-white border border-slate-200 p-6 card-hover">
                     <div class="text-3xl font-bold text-primary" id="activeUsers">1,247</div>
                     <div class="text-slate-600">Active Students</div>
                 </div>
-                <div class="text-center">
+                <div class="text-center rounded-2xl bg-white border border-slate-200 p-6 card-hover">
                     <div class="text-3xl font-bold text-secondary" id="problemsSolved">892</div>
                     <div class="text-slate-600">Problems Solved</div>
                 </div>
-                <div class="text-center">
+                <div class="text-center rounded-2xl bg-white border border-slate-200 p-6 card-hover">
                     <div class="text-3xl font-bold text-accent" id="mentorsCount">156</div>
                     <div class="text-slate-600">Mentors Available</div>
                 </div>
-                <div class="text-center">
+                <div class="text-center rounded-2xl bg-white border border-slate-200 p-6 card-hover">
                     <div class="text-3xl font-bold text-orange-500" id="journalEntries">3,421</div>
                     <div class="text-slate-600">Journal Entries</div>
                 </div>
@@ -273,11 +285,11 @@
 
     <!-- Problem Detail Modal Template -->
     <template id="problemDetailT">
-        <div id="problemModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+        <div id="problemModal" class="fixed inset-0 bg-black/60 modal-backdrop flex items-center justify-center z-50">
+            <div class="rounded-2xl p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto bg-white/10 backdrop-blur ring-1 ring-white/10">
                 <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-slate-900" id="problemModalTitle">Problem Details</h3>
-                    <button id="closeProblemModal" class="text-slate-400 hover:text-slate-600">
+                    <h3 class="text-xl font-bold text-white" id="problemModalTitle">Problem Details</h3>
+                    <button id="closeProblemModal" class="text-slate-300 hover:text-white">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -285,10 +297,10 @@
                     <!-- Problem content will be inserted here -->
                 </div>
                 <div class="mt-6">
-                    <h4 class="font-semibold text-slate-900 mb-4">Add Your Response</h4>
-                    <textarea id="responseText" rows="4" placeholder="Share your advice or support..." class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                    <h4 class="font-semibold text-white mb-4">Add Your Response</h4>
+                    <textarea id="responseText" rows="4" placeholder="Share your advice or support..." class="w-full p-3 rounded-xl bg-white/5 ring-1 ring-white/10 placeholder:text-slate-300 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"></textarea>
                     <div class="flex justify-end mt-3">
-                        <button id="submitResponse" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Submit Response</button>
+                        <button id="submitResponse" class="px-6 py-2 rounded-xl font-semibold bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-lg hover:shadow-indigo-500/25">Submit Response</button>
                     </div>
                 </div>
             </div>
@@ -297,17 +309,17 @@
 
     <!-- Mentor Booking Modal Template -->
     <template id="mentorBookingT">
-        <div id="mentorBookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Book a Session</h3>
+        <div id="mentorBookingModal" class="fixed inset-0 bg-black/60 modal-backdrop flex items-center justify-center z-50">
+            <div class="rounded-2xl p-6 w-96 max-w-md mx-4 bg-white/10 backdrop-blur ring-1 ring-white/10">
+                <h3 class="text-xl font-bold text-white mb-4">Book a Session</h3>
                 <div id="mentorBookingContent">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Preferred Date</label>
-                        <input type="date" id="sessionDate" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Preferred Date</label>
+                        <input type="date" id="sessionDate" class="w-full p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Preferred Time</label>
-                        <select id="sessionTime" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Preferred Time</label>
+                        <select id="sessionTime" class="w-full p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
                             <option value="">Select Time</option>
                             <option value="09:00">9:00 AM</option>
                             <option value="10:00">10:00 AM</option>
@@ -318,13 +330,13 @@
                         </select>
                     </div>
                     <div class="mb-6">
-                        <label class="block text-sm font-medium text-slate-700 mb-2">What would you like to discuss?</label>
-                        <textarea id="sessionTopic" rows="3" placeholder="Brief description of what you'd like help with..." class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">What would you like to discuss?</label>
+                        <textarea id="sessionTopic" rows="3" placeholder="Brief description of what you'd like help with..." class="w-full p-3 rounded-xl bg-white/5 ring-1 ring-white/10 placeholder:text-slate-300 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"></textarea>
                     </div>
                 </div>
                 <div class="flex justify-end space-x-3">
-                    <button id="cancelBooking" class="px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
-                    <button id="confirmBooking" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">Book Session</button>
+                    <button id="cancelBooking" class="px-4 py-2 text-slate-300 hover:text-white transition-colors">Cancel</button>
+                    <button id="confirmBooking" class="px-6 py-2 rounded-xl font-semibold bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-lg hover:shadow-indigo-500/25">Book Session</button>
                 </div>
             </div>
         </div>
